@@ -34,7 +34,9 @@ jobs:
 
     - name: Get version
       id: version
-      run: echo "VERSION=$(sed -n '2p' ./template/versionCheck.sh | sed 's/.*VERSION=//' | tr -d \"'\")" >> $GITHUB_OUTPUT
+      run: |
+        VERSION=$(sed -n '2p' ./template/versionCheck.sh | sed "s/.*VERSION=//" | tr -d "'")
+        echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
 
     - name: Make NIC package
       run: |
