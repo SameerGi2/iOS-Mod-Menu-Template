@@ -1,0 +1,52 @@
+# Non-jailbreak build config for sideloading
+ARCHS = arm64
+DEBUG = 0
+FINALPACKAGE = 1
+FOR_RELEASE = 1
+
+IGNORE_WARNINGS = 0
+
+# Rootless = 1 means no Substrate dependency
+ROOTLESS = 1
+ifeq ($(ROOTLESS), 1)
+THEOS_PACKAGE_SCHEME = rootless
+endif
+
+MOBILE_THEOS = 0
+TARGET = iphone:clang:latest:14.0
+
+## Common frameworks ##
+PROJ_COMMON_FRAMEWORKS = UIKit Foundation Security QuartzCore CoreGraphics CoreText
+
+## source files ##
+KITTYMEMORY_SRC = $(wildcard KittyMemory/*.cpp)
+SCLALERTVIEW_SRC =  $(wildcard SCLAlertView/*.m)
+MENU_SRC = Menu.mm
+
+include $(THEOS)/makefiles/common.mk
+
+TWEAK_NAME = PoolMod
+
+PoolMod_CFLAGS = -fobjc-arc
+PoolMod_CCFLAGS = -std=c++11 -fno-rtti -fno-exceptions -DNDEBUG
+
+ifeq ($(IGNORE_WARNINGS),1)
+  PoolMod_CFLAGS += -w
+  PoolMod_CCFLAGS += -w
+endif
+
+PoolMod_FILES = Tweak.njb.xm $(MENU_SRC) $(KITTYMEMORY_SRC) $(SCLALERTVIEW_SRC)
+
+# NO substrate library for non-jailbreak
+# PoolMod_LIBRARIES += substrate
+
+PoolMod_FRAMEWORKS = $(PROJ_COMMON_FRAMEWORKS)
+
+include $(THEOS_MAKE_PATH)/tweak.mk
+
+# Build as dylib for injection, not as a tweak package
+before-package::
+	@echo "Building dylib for non-jailbreak injection..."
+	mkdir -p $(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries
+	cp $(THEOS_OBJ_DIR)/PoolMod.dylib $(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/PoolMod.dylib
+	@echo "Dylib ready at: $(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/PoolMod.dylib"
