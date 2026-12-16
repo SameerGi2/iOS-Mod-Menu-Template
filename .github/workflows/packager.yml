@@ -1,11 +1,11 @@
 name: Auto NIC packager
-# Trigger re-scan for GitHub Actions
 
 on:
   push:
     branches: [ main ]
     paths:
       - "template/**"
+  workflow_dispatch:
 
 jobs:
   packager:
