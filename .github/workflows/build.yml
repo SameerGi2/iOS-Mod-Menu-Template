@@ -1,0 +1,25 @@
+name: Build MOD Template
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          sudo apt-get update && sudo apt-get install -y fakeroot git perl clang build-essential cmake
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+      - name: Make NIC Package
+        run: |
+          echo "THEOS=~/theos" >> ~/.profile
+          source ~/.profile
+          ~/theos/bin/nicify.pl ./template
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MONDAL-MODS-template
+          path: "*.nic.tar"
