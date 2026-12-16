@@ -1,0 +1,13 @@
+name: Build MOD Template
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check workflow detected
+        run: echo "Workflow is working!"
