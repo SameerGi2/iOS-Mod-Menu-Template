@@ -2,7 +2,7 @@ name: Auto NIC packager
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
     paths:
       - "template/**"
 
@@ -46,7 +46,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: "Ted2-Mod-Menu-Template-v${{ steps.version.outputs.VERSION }}.nic.tar"
-        path: "Ted2's Mod Menu Template v${{ steps.version.outputs.VERSION }}.nic.tar"
+        path: "*.nic.tar"
 
     - name: Create Release
       uses: softprops/action-gh-release@v2
@@ -54,7 +54,7 @@ jobs:
       with:
         tag_name: v${{ steps.version.outputs.VERSION }}
         name: Release v${{ steps.version.outputs.VERSION }}
-        files: "Ted2's Mod Menu Template v${{ steps.version.outputs.VERSION }}.nic.tar"
+        files: "*.nic.tar"
         generate_release_notes: true
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
